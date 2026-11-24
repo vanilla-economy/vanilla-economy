@@ -15,9 +15,12 @@ as a plain data pack.
 
 Requires **Minecraft Java Edition 26.3**.
 
+**Download:** [Modrinth](https://modrinth.com/datapack/vanilla-economy) · [GitHub releases](../../releases)
+
 ## Install
 
-1. Download `Vanilla-Economy-<version>.zip` from the [releases](../../releases) page.
+1. Download `Vanilla-Economy-<version>.zip` from
+   [Modrinth](https://modrinth.com/datapack/vanilla-economy) or the [releases](../../releases) page.
 2. Put the zip (do not unzip it) into your world's `datapacks` folder:
    `.minecraft/saves/<your world>/datapacks/`
 3. Open the world. You start with **250 coins**.
