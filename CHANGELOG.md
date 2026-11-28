@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2
+
+- Fixed: worlds using the pack were flagged as "experimental settings", so Realms would not
+  load them and singleplayer showed a warning when opening the world. The cause was the
+  Esc-menu / Quick Actions shortcut, which needed a dialog file; any such file counts as
+  experimental. The shortcut is removed: use `/trigger shop` and `/trigger balance` (or the
+  clickable buttons in the welcome message).
+- The build now refuses to include anything except functions, so this cannot come back.
+
 ## 1.0.1
 
 - Fixed: the "Sell my backpack" preview did not update when you moved items in or out of

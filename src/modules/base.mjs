@@ -137,19 +137,8 @@ export default function base(ctx) {
   `);
   F('ui/balance_line', `$tellraw @s ${snbt([t('[Economy] ', 'gold'), t('Wallet: ', 'gray'), COIN, t(' $(bal)', 'gold')])}`);
 
-  // pause-menu / Quick Actions shortcut
-  const jb = (label, color, command) => ({ label: { text: label, color }, width: 200, action: { type: 'run_command', command } });
-  pack.json('data/vanilla_economy/dialog/menu.json', {
-    type: 'minecraft:multi_action',
-    title: { text: 'Economy', color: 'gold', bold: true },
-    external_title: { text: 'Economy' },
-    body: [{ type: 'minecraft:plain_message', contents: { text: 'The shop chest appears in front of you - right-click it.', color: 'gray' } }],
-    pause: false, after_action: 'close', columns: 1,
-    actions: [jb('Open / close the shop', 'green', 'trigger shop'), jb('Show my wallet', 'yellow', 'trigger balance')],
-    exit_action: { label: { text: 'Close' }, width: 200 },
-  });
-  pack.json('data/minecraft/tags/dialog/pause_screen_additions.json', { values: ['vanilla_economy:menu'] });
-  pack.json('data/minecraft/tags/dialog/quick_actions.json', { values: ['vanilla_economy:menu'] });
+  // No pause-menu / Quick Actions entry on purpose: those need a dialog registry entry, and any
+  // registry entry from a data pack marks worlds as "experimental", which Realms refuses to run.
 }
 
 export function finalize(ctx) {

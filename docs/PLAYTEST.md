@@ -44,4 +44,4 @@ If something looks wrong, note the step number.
 - [ ] The barrier (bottom right) removes the chest. Nothing drops.
 - [ ] Open it again, walk 10 blocks away: the chest disappears by itself.
 - [ ] Open it, break one half of the chest: both halves vanish and nothing drops.
-- [ ] Esc → Economy → "Open / close the shop" works too.
+- [ ] Opening the world shows **no** "experimental settings" warning (needed for Realms).

@@ -33,9 +33,9 @@ For a new world: **Create New World → More → Data Packs**, then drag the zip
 |---|---|
 | `/trigger shop` | Places the shop chest in front of you. Right-click it to shop. Run it again to put it away. |
 | `/trigger balance` | Shows how many coins you have. |
-| **Esc → Economy** | The same two buttons, without typing. |
 
-Triggers work in survival worlds without cheats.
+Triggers work in survival worlds without cheats. The welcome message when you join also has
+clickable buttons for both.
 
 **In the shop**
 
@@ -113,6 +113,11 @@ function vanilla_economy:api/balance             returns the balance
 - Built and tested for **Java Edition 26.3** (data pack format 121). Older versions are not
   supported because 26.3 changed several data formats. Newer versions are untested.
 - Works in singleplayer and LAN worlds. Every player has their own wallet and shop chest.
+- **Realms:** since 1.0.2 the pack contains only functions, so it no longer marks worlds as
+  using "experimental settings", which Realms refuses to run. Java Realms has no way to add a
+  data pack to a running Realm: put the zip in a local world's `datapacks` folder, open the
+  world once, then upload it to the Realm (Realm settings → replace world). To update the pack
+  later, download the world, swap the zip, and upload it again.
 - Uses its own namespace (`vanilla_economy`) and the trigger names `shop` and `balance`. Another
   pack that also defines `/trigger shop` would conflict.
 

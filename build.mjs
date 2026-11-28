@@ -42,6 +42,13 @@ export async function build({ quiet = false } = {}) {
     throw new Error(`${missing.length} unresolved function reference(s)`);
   }
 
+  // Realms only runs worlds whose data packs add no registry content: any dialog, worldgen,
+  // variant, etc. marks the world as "experimental settings". Allow only functions.
+  const ALLOWED = [/^pack\.mcmeta$/, /^data\/[a-z0-9_.-]+\/function\/.+\.mcfunction$/, /^data\/minecraft\/tags\/function\/[a-z0-9_]+\.json$/];
+  for (const file of pack.files.keys()) {
+    if (!ALLOWED.some((re) => re.test(file))) throw new Error(`"${file}" would mark worlds as experimental and break Realms; only functions and function tags are allowed`);
+  }
+
   const stats = pack.write(PACK_DIR);
   for (const f of fs.readdirSync(DIST)) if (/^Vanilla-Economy-.*\.zip$/.test(f)) fs.rmSync(path.join(DIST, f));
   const zipFile = path.join(DIST, ZIP_NAME);
