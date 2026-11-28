@@ -41,6 +41,10 @@ export default function gui(ctx) {
   pack.objective('ve.qty');
   pack.objective('ve.nbuy');
   pack.objective('ve.nsold');
+  pack.objective('ve.isig');    // inventory signature when the view was last drawn
+  pack.objective('ve.ival');    // backpack value shown on the sell page
+  pack.objective('ve.icnt');    // backpack item count shown on the sell page
+  pack.objective('ve.rt');      // ticks since the sell page last re-checked the backpack
   for (let k = 1; k < cat.keys.length; k++) pack.objective(`ve.u${k}`);
   pack.hook('first_join', `
     scoreboard players set @s ve.open 0
@@ -147,8 +151,30 @@ export default function gui(ctx) {
     clear @s ${TOKEN}
     kill @e[type=minecraft:item,distance=..16,nbt={Item:{components:{"minecraft:custom_data":{veco:1b}}}}]
     execute if score #clicked ve.tmp matches 1 run function vanilla_economy:gui/click
+    execute if score #clicked ve.tmp matches 0 if score @s ve.view matches ${VIEW.ITEM}..${VIEW.SELL} run function vanilla_economy:gui/inv_watch
   `);
   pack.hook('tick', 'execute as @a[scores={ve.open=1}] at @s run function vanilla_economy:gui/tick');
+
+  // ---- live refresh: pages that show what the player carries redraw when it changes ----------
+  // signature = items in the backpack (slots 9-35) * 10000 + items in the whole inventory
+  F('gui/inv_sig', `
+    execute store result score #sa ve.tmp if items entity @s container.* *
+    execute store result score #sig ve.tmp if items entity @s inventory.* *
+    scoreboard players operation #sig ve.tmp *= ${K(10000)}
+    scoreboard players operation #sig ve.tmp += #sa ve.tmp
+  `);
+  F('gui/inv_watch', `
+    function vanilla_economy:gui/inv_sig
+    execute unless score #sig ve.tmp = @s ve.isig run return run function vanilla_economy:gui/view
+    execute unless score @s ve.view matches ${VIEW.SELL} run return 0
+    scoreboard players add @s ve.rt 1
+    execute if score @s ve.rt matches ..9 run return 0
+    scoreboard players set @s ve.rt 0
+    scoreboard players set #exec ve.tmp 0
+    function vanilla_economy:gui/scan
+    execute unless score #invtotal ve.tmp = @s ve.ival run return run function vanilla_economy:gui/view
+    execute unless score #invn ve.tmp = @s ve.icnt run return run function vanilla_economy:gui/view
+  `);
   for (const h of ['top', 'bot']) {
     F(`gui/scan_${h}`, Array.from({ length: 27 }, (_, s) => `execute unless items block ~ ~ ~ container.${s} ${TOKEN} run function vanilla_economy:gui/changed {h:"${h}",s:${s}}`).join('\n'));
   }
@@ -283,6 +309,9 @@ export default function gui(ctx) {
     execute if score @s ve.view matches ${VIEW.SELL} run function vanilla_economy:gui/v_sell
     function vanilla_economy:gui/nav with ${V}
     function vanilla_economy:gui/flush
+    function vanilla_economy:gui/inv_sig
+    scoreboard players operation @s ve.isig = #sig ve.tmp
+    scoreboard players set @s ve.rt 0
   `);
   F('gui/nav', `
     ${put(49, tok(49, 'gold_nugget', 'none', { name: 'Your wallet', color: 'gold', lore: [L('$(bal) coins', 'yellow')] }))}
@@ -571,6 +600,8 @@ export default function gui(ctx) {
   F('gui/v_sell', `
     scoreboard players set #exec ve.tmp 0
     function vanilla_economy:gui/scan
+    scoreboard players operation @s ve.ival = #invtotal ve.tmp
+    scoreboard players operation @s ve.icnt = #invn ve.tmp
     ${fmt('#invtotal ve.tmp', 'invv')}
     ${num('#invn ve.tmp', 'invn')}
     function vanilla_economy:gui/v_sell2 with ${V}

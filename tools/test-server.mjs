@@ -188,6 +188,30 @@ ok(/failed/i.test(await run('execute if entity @e[type=minecraft:item]')), 'a dr
 // sell screen, prices
 await setScore(WHO, 've.view', 4);
 await view('sell backpack');
+// live refresh: a changed inventory signature redraws the page
+ok(!BAD.test(await run(`execute if items entity ${WHO} inventory.* *`)), 'the inventory.* slot range parses');
+ok((await score(WHO, 've.isig')) === 0, 'drawing a page stores the inventory signature', await score(WHO, 've.isig'));
+await setScore(WHO, 've.isig', 12345);
+await as('gui/inv_watch');
+ok((await score(WHO, 've.isig')) === 0 && await slotsFull(), 'a changed inventory redraws the page');
+// the sell page re-checks its total every 10 ticks
+await setScore(WHO, 've.ival', 999);
+await setScore(WHO, 've.rt', 9);
+await as('gui/inv_watch');
+ok((await score(WHO, 've.ival')) === 0 && (await score(WHO, 've.rt')) === 0, 'a stale backpack total is redrawn', await score(WHO, 've.ival'));
+await setScore(WHO, 've.rt', 3);
+await as('gui/inv_watch');
+ok((await score(WHO, 've.rt')) === 4, 'no re-check before 10 ticks');
+await tick('tick on the sell page');
+// item page: same watcher
+await setScore(WHO, 've.view', 3);
+await setScore(WHO, 've.item', idx('diamond'));
+await view('item page for the watcher');
+await setScore(WHO, 've.isig', 777);
+await tick('tick on an item page after an inventory change');
+ok((await score(WHO, 've.isig')) === 0, 'the item page redraws when the inventory changes');
+await setScore(WHO, 've.view', 4);
+await view('sell backpack again');
 await run(`data modify storage vanilla_economy:tmp a.i set value ${idx('diamond')}`);
 await run('function vanilla_economy:gui/load_item with storage vanilla_economy:tmp a');
 await setScore('#q', 've.tmp', 10);

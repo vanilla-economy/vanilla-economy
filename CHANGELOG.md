@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed: the "Sell my backpack" preview did not update when you moved items in or out of
+  your backpack while it was open. It now refreshes live (the sale itself was always correct).
+- Fixed: the same for "You carry" and the SELL ALL button on an item's page.
+
 ## 1.0.0 — first public release
 
 For Minecraft Java Edition 26.3.
