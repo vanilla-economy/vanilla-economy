@@ -15,7 +15,8 @@ as a plain data pack.
 
 Requires **Minecraft Java Edition 26.3**.
 
-**Download:** [Modrinth](https://modrinth.com/datapack/vanilla-economy) · [GitHub releases](../../releases)
+**Download:** [Modrinth](https://modrinth.com/datapack/vanilla-economy) · [GitHub releases](../../releases) ·
+**Website:** [vanilla-economy.github.io/vanilla-economy](https://vanilla-economy.github.io/vanilla-economy/)
 
 ## Install
 
@@ -147,6 +148,7 @@ Running a Minecraft server means accepting the
 | `src/modules/` | The pack itself: core and wallet, catalog database, chest shop, earnings |
 | `tools/` | Game data extraction, zip and SNBT writers, test server and test suite |
 | `docs/` | [How it works](docs/how-it-works.md), the [playtest checklist](docs/PLAYTEST.md) |
+| `site/` | The website, published to GitHub Pages by `.github/workflows/pages.yml` |
 
 To change prices, edit `src/catalog/data.mjs`. The build fails if any item ends up without a
 price or if any recipe could be bought, crafted and sold at a profit.
